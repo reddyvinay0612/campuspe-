@@ -1,0 +1,272 @@
+{
+  "info": {
+    "name": "CampusPe API Tests (Pre-Prod)",
+    "description": "Authorized API test suite for https://api-preprod.campuspe.com. Uses the HttpOnly campuspe_session cookie managed automatically by Postman/Newman Cookie Jar. Fill collection variables email and password locally before running; clear them before exporting or committing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://api-preprod.campuspe.com" },
+    { "key": "email", "value": "" },
+    { "key": "password", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 - Auth Config (expect 200 + JSON)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/config"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON body', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Protected /api/profile without session (expect 401/403)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profile"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('unauthorized without session', () => pm.expect([401, 403]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Login empty body (expect 400/422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('validation error 400 or 422', () => pm.expect([400, 422]).to.include(pm.response.code));",
+              "pm.test('no stack trace leaked', () => pm.expect(pm.response.text()).to.not.include('node_modules'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Login wrong password (expect 4xx, no session cookie)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"qa.invalid.user@example.com\",\"password\":\"WrongPass#1\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('4xx returned', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('no session cookie issued', () => pm.expect(pm.response.headers.get('Set-Cookie') || '').to.not.include('campuspe_session='));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Login valid (expect 200 + HttpOnly Secure session cookie)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('response time < 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test('session cookie has HttpOnly and Secure flags', () => {",
+              "  const setCookie = pm.response.headers.get('Set-Cookie') || '';",
+              "  pm.expect(setCookie).to.include('campuspe_session=');",
+              "  pm.expect(setCookie.toLowerCase()).to.include('httponly');",
+              "  pm.expect(setCookie.toLowerCase()).to.include('secure');",
+              "});",
+              "pm.test('security headers present', () => {",
+              "  pm.response.to.have.header('Strict-Transport-Security');",
+              "  pm.response.to.have.header('X-Content-Type-Options', 'nosniff');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Authenticated /api/auth/me (expect 200 + JSON)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON body', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Authenticated /api/profile (expect 200 + JSON)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/profile"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON body', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Jobs recommended list (expect 200 + JSON)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/jobs/recommended?offset=0&limit=24&board=all&country=india&remote=false"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code !== 200) console.log('08 body:', pm.response.text());",
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON body', () => pm.response.to.be.json);",
+              "pm.test('response time < 3s', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Invalid job ID (expect 400/404, no 500)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/jobs/000000000000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('no server error (status < 500)', () => pm.expect(pm.response.code).to.be.below(500));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Logout (expect 200/204)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/auth/logout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (![200, 204].includes(pm.response.code)) console.log('10 body:', pm.response.text());",
+              "pm.test('logout succeeds', () => pm.expect([200, 204]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Protected /api/profile after logout (expect 401/403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Origin", "value": "https://preprod-5927.campuspe.com" },
+          { "key": "Referer", "value": "https://preprod-5927.campuspe.com/" }
+        ],
+        "url": "{{baseUrl}}/api/profile"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('rejected after logout', () => pm.expect([401, 403]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

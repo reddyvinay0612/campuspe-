@@ -1,0 +1,7 @@
+node_modules/
+automation/node_modules/
+automation/.env
+.env
+automation/test-results/
+automation/playwright-report/
+~$*.xlsx
