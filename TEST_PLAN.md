@@ -26,7 +26,7 @@ Independently evaluate the CampusPe pre-production platform (`https://preprod-59
 | Smoke | Public homepage load, Candidate login, job search, and logout |
 | Functional | Structured positive, negative, boundary, edge, and E2E cases in `CampusPe_Test_Cases_and_Bug_Log.xlsx` |
 | Exploratory | Time-boxed exploratory testing across Profile, Jobs, AI Assistant, Applications, Help, and Chrome Extension |
-| Automated Regression | Playwright TypeScript suite (6 test files / 8 tests per project) on Desktop Chromium and Mobile Chrome (Pixel 7) |
+| Automated Regression | Playwright TypeScript suite (9 test files / 13 tests per project) on Desktop Chromium and Mobile Chrome (Pixel 7), including `test.fail()` regression tests for `BUG-001` and `BUG-008` |
 | API | Newman / Postman collection (`api/CampusPe_API.postman_collection.json`) against `https://api-preprod.campuspe.com` |
 | Usability & Accessibility | Chrome DevTools Lighthouse audit + manual layout/modal/copy review |
 | Compatibility | Desktop Chrome/Chromium (1366px/1280px) and Mobile Chrome Pixel 7 (375px) + 768px tablet viewport |

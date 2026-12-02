@@ -10,9 +10,9 @@
 - **Manual & Exploratory Test Cases (`CampusPe_Test_Cases_and_Bug_Log.xlsx`):**
   - **Total:** `53` | **Evaluated:** `34` (`22 Pass`, `7 Fail`, `5 Blocked`) | **Not Executed:** `19` (remaining edge/compatibility cases such as Firefox, iOS Safari, idle timeout, and extra registration boundaries)
 - **Playwright Automation (`automation/`):**
-  - **Desktop Chromium:** `8 / 8 passed` (`16.1s`) across all 6 scenarios (`01-login-valid`, `02-login-invalid`, `03-login-empty-validation`, `04-protected-route`, `05-logout-session`, `06-responsive-homepage` at `375px`, `768px`, `1366px`)
-  - **Mobile Chrome (Pixel 7):** `8 / 8 passed` (`16.5s`) across all 6 scenarios
-  - **Total Automated:** `16 / 16 passed` (`firefox` project skipped because Firefox browser binary was not installed locally)
+  - **Desktop Chromium:** `8 / 8` core suite passed (`16.1s`) across `01`–`06` (including `375px`, `768px`, `1366px` responsive checks) **+** `5 / 5` extended CampusPe tests passed (`18.3s`) across `07-jobs-search-and-filters`, `08-accessibility-checks`, and `09-spa-routing-bug-regression` (including `test.fail()` regression tracking for `BUG-001` & `BUG-008`)
+  - **Mobile Chrome (Pixel 7):** `8 / 8` core suite passed (`16.5s`)
+  - **Total:** `9` automated spec files / `13` tests per project (`firefox` project skipped because Firefox browser binary was not installed locally)
 - **API Testing (`api/CampusPe_API.postman_collection.json` & `api/API_TEST_REPORT.md`):**
   - **Newman Run:** `11 / 11 requests executed`, `21 / 21 assertions passed`, `0 failed` (`1922ms` total, avg `114ms`)
 - **Lighthouse Mobile Audit (`/`):**
