@@ -15,5 +15,5 @@
 | Page | Performance | Accessibility | Best Practices | SEO | Notes |
 |---|---:|---:|---:|---:|---|
 | `/` (Homepage, Mobile) | 63 | 82 | 96 | 69 | Slow FCP/LCP/TBT on mobile; CLS is green; `[aria-hidden="true"]` focusable descendants; `SEO 69` partly expected due to pre-prod `X-Robots-Tag: noindex, nofollow`; evidence in `screenshots/lighthouse-homepage-mobile.png` |
-| `/?section=discover` (Jobs) | Not Run | Not Run | Not Run | Not Run | Tested manually + via Playwright; observed continuous background polling of `/runs` and `active?platform=linkedin` |
+| `/?section=discover` (Jobs) | 71 | 87 | 96 | 66 | Logged-in Jobs discovery view; continuous background polling of `/runs` and `active?platform=linkedin` observed; evidence in `screenshots/lighthouse-discover-jobs.png` |
 | `/?section=application-profile` (Profile) | Not Run | Not Run | Not Run | Not Run | Tested manually for persistence, completeness bar, and field validation |

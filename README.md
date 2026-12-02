@@ -8,11 +8,11 @@ Independent QA evaluation of **CampusPe** (`https://preprod-5927.campuspe.com/` 
 
 | Area | Scope & Execution | Result |
 |---|---|---|
-| **Manual & Exploratory Testing** | 53 structured test cases across 13 modules (`CampusPe_Test_Cases_and_Bug_Log.xlsx`) | **34 evaluated:** `22 Pass`, `7 Fail`, `5 Blocked` (`19 Not Executed`) |
-| **UI & Regression Automation (Playwright)** | 9 TypeScript specs / **13 tests per project** (Auth, Session, Access Control, Responsive `375/768/1366px`, Jobs/Filters, Accessibility, SPA Routing Regression) | **Desktop Chromium:** `13/13` verified (`8/8` core + `5/5` extended); **Mobile Chrome (Pixel 7):** `8/8` core |
+| **Manual & Exploratory Testing** | 53 structured test cases across 13 modules (`CampusPe_Test_Cases_and_Bug_Log.xlsx`) | **35 evaluated:** `23 Pass`, `7 Fail`, `5 Blocked` (`18 Not Executed`) |
+| **UI & Regression Automation (Playwright)** | 9 TypeScript specs / **13 tests per project** (Auth, Session, Access Control, Responsive `375/768/1366px`, Jobs/Filters, Accessibility, SPA Routing Regression) | **Desktop Chromium:** `13 / 13 passed` (`25.7s`); **Mobile Chrome (Pixel 7):** `8 / 8` core passed (`16.5s`) |
 | **API Testing (Postman / Newman)** | 11 ordered endpoints against `https://api-preprod.campuspe.com` | **11 / 11 requests, 21 / 21 assertions passed** (`0 failed`, avg `114ms`) |
 | **Defect Discovery** | End-to-end exploratory + extension + AI accuracy + Lighthouse audits | **8 real reproducible defects** (`4 High`, `4 Medium`) with screenshot proof |
-| **Lighthouse Audit (`/` Mobile)** | Performance, Accessibility, Best Practices, SEO | Perf `63` · A11y `82` · Best Practices `96` · SEO `69` *(pre-prod `noindex`)* |
+| **Lighthouse Audits** | `/` (Mobile) & `/?section=discover` (Jobs) | `/` Mobile: `63 / 82 / 96 / 69` · `/?section=discover`: `71 / 87 / 96 / 66` |
 | **Release Recommendation** | Candidate-only Beta vs. Full Public Launch | **Conditional Go (Beta) — Hold Full Production** until `BUG-001`, `BUG-002`, `BUG-005`, `BUG-007` are fixed |
 
 ---
